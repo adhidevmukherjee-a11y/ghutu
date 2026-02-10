@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Something For You</title>
+    <style>
+        :root {
+            --pink-soft: #ffcad4;
+            --pink-deep: #f4acb7;
+            --white: #ffffff;
+            --text: #4a4e69;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--pink-soft);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            color: var(--text);
+        }
+
+        /* Landing Page Styles */
+        #landing {
+            text-align: center;
+            transition: opacity 0.8s ease;
+        }
+
+        .heart-btn {
+            background: var(--pink-deep);
+            border: none;
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            cursor: pointer;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Surprise Page Styles */
+        #surprise {
+            display: none;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .bear-container {
+            font-size: 80px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-top: 10px;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--white);
+            top: -10px;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="landing">
+        <h2>Open for a surprise...</h2>
+        <button class="heart-btn" onclick="revealSurprise()">❤️</button>
+    </div>
+
+    <div id="surprise">
+        <div class="bear-container">
+            <span>ʕっ•ᴥ•ʔっ</span>
+        </div>
+        <h1>Teddy Hug to you!</h1>
+        <p>I hope this makes you smile today.</p>
+    </div>
+
+    <script>
+        function revealSurprise() {
+            const landing = document.getElementById('landing');
+            const surprise = document.getElementById('surprise');
+
+            // Fade out landing
+            landing.style.opacity = '0';
+            
+            setTimeout(() => {
+                landing.style.display = 'none';
+                surprise.style.display = 'block';
+                
+                // Trigger fade in for surprise
+                setTimeout(() => {
+                    surprise.style.opacity = '1';
+                }, 100);
+                
+                createConfetti();
+            }, 800);
+        }
+
+        function createConfetti() {
+            for(let i=0; i<30; i++) {
+                const confetti = document.createElement('div');
+                confetti.innerText = "🌸";
+                confetti.style.position = 'absolute';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+                document.body.appendChild(confetti);
+            }
+        }
+    </script>
+
+    <style>
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+    </style>
+</body>
+</html>
